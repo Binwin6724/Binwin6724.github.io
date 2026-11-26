@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Binwin Viju — Senior Software Engineer · Data · AI</title>
+  <meta name="description" content="Binwin Viju — Senior Software Engineer, Data Engineer and AI & full-stack developer. Builds AI agent platforms, data pipelines and local-first desktop apps." />
+  <meta property="og:title" content="Binwin Viju — Senior Software Engineer · Data · AI" />
+  <meta property="og:description" content="AI agent platforms, cloud data pipelines and local-first apps. 5+ years building for Adobe through LatentView Analytics." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05060a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2337e8ff'/%3E%3Cstop offset='.55' stop-color='%238a5cff'/%3E%3Cstop offset='1' stop-color='%23ff6b8b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='url(%23g)'%3EBV%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <div class="loader__logo">BV</div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <div class="loader__count mono"><span id="loaderCount">0</span>%</div>
+    </div>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-magnetic>BV<span>.</span></a>
+    <nav class="nav__links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#lab">MinLabz</a>
+      <a href="#ai">AI Lab</a>
+      <a href="#play">Games</a>
+      <a href="#archive">Archive</a>
+    </nav>
+    <a class="btn btn--small" href="https://www.linkedin.com/in/binwin-viju" target="_blank" rel="noopener" data-magnetic>Let's talk <span class="arrow">↗</span></a>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#lab">MinLabz</a><a href="#ai">AI Lab</a><a href="#play">Games</a><a href="#archive">Archive</a><a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" data-shape="0" data-side="right">
+      <div class="container">
+        <p class="eyebrow mono reveal"><span class="pulse"></span> Available for ambitious problems · London, Ontario 🇨🇦</p>
+        <h1 class="hero__title" aria-label="Binwin Viju">
+          <span class="line"><span class="split">Binwin</span></span>
+          <span class="line"><span class="split split--grad">Viju</span></span>
+        </h1>
+        <p class="hero__role reveal">
+          Senior Software Engineer building
+          <span class="rotator" id="rotator"><span>AI agent platforms</span></span>
+        </p>
+        <p class="hero__lead reveal">
+          5+ years shipping enterprise AI products, cloud data pipelines and full-stack experiences for
+          <strong>Adobe</strong> through <strong>LatentView Analytics</strong> — and building local-first apps in my spare time.
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#experience" class="btn btn--primary" data-magnetic>Explore my work <span class="arrow">↓</span></a>
+          <a href="https://github.com/Binwin6724" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic>GitHub <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="hero__stats container">
+        <div class="stat reveal"><b data-count="5" data-suffix="+">0</b><span>Years engineering</span></div>
+        <div class="stat reveal"><b data-count="3">0</b><span>Adobe AI &amp; data platforms</span></div>
+        <div class="stat reveal"><b data-count="211">0</b><span>Passing tests across MinLabz</span></div>
+        <div class="stat reveal"><b data-count="40" data-suffix="+">0</b><span>Public repositories</span></div>
+      </div>
+      <a href="#about" class="scroll-hint mono"><span></span>scroll</a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" data-shape="1" data-side="left">
+      <div class="container grid-2">
+        <div></div>
+        <div>
+          <p class="kicker mono reveal">01 — About</p>
+          <h2 class="h2 reveal">I turn <em>messy data</em> and <em>big AI ideas</em> into products people rely on.</h2>
+          <p class="body reveal">
+            I'm a Senior Data Engineer and multidisciplinary developer. I work end to end — React/TypeScript
+            front-ends, Golang and Python services, AWS and Databricks pipelines — and lately most of my time goes into
+            LLM agents, grounded AI workflows and the UX that makes them trustworthy.
+          </p>
+          <p class="body reveal">
+            Promoted to Senior within 1.5 years, recognised by client stakeholders for delivery, and happiest owning a
+            problem across frontend, backend and data.
+          </p>
+          <div class="focus reveal">
+            <span>🤖 Agent-building platforms</span>
+            <span>✍️ LLM-powered GTM workflows</span>
+            <span>🕸️ Knowledge graphs</span>
+            <span>💬 Reliable chat UX</span>
+            <span>🔐 RBAC &amp; publishing flows</span>
+            <span>⚡ Cloud data pipelines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience" data-shape="2" data-side="right">
+      <div class="container">
+        <p class="kicker mono reveal">02 — Experience</p>
+        <h2 class="h2 reveal">Building Adobe's AI &amp; data platforms.</h2>
+        <div class="xp">
+          <aside class="xp__role reveal">
+            <div class="xp__sticky">
+              <div class="xp__badge mono">Apr 2023 — Present</div>
+              <h3>Senior Data Engineer</h3>
+              <p>LatentView Analytics · Adobe client engagement, Canada</p>
+              <div class="xp__awards">
+                <div><b>$2,000</b><span>client award for social media integrations</span></div>
+                <div><b>Encore</b><span>awards for outstanding performance</span></div>
+                <div><b>Black Friday</b><span>launch support recognised by Adobe</span></div>
+              </div>
+              <div class="xp__badge mono xp__badge--dim">Aug 2021 — May 2023</div>
+              <h3 class="xp__prev">Analyst</h3>
+              <p>LatentView Analytics · Chennai, India — SQL, data workflows, application development and cross-team engineering support.</p>
+            </div>
+          </aside>
+          <div class="xp__cards" id="xpCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINLABZ -->
+    <section class="section lab" id="lab" data-shape="3" data-side="left">
+      <div class="container">
+        <p class="kicker mono reveal">03 — MinLabz</p>
+        <h2 class="h2 reveal">Four desktop apps. <em>Local-first.</em> No accounts, no cloud.</h2>
+        <p class="body body--wide reveal">
+          MinLabz is my independent product studio: open-source utilities for macOS and Windows that replace paid tools,
+          stay honest about what each OS allows, and keep your data on your machine.
+          <a class="link" href="https://binwin6724.github.io/MinLabz/" target="_blank" rel="noopener">Visit MinLabz ↗</a>
+        </p>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <!-- AI LAB -->
+    <section class="section ai" id="ai" data-shape="4" data-side="right">
+      <div class="container">
+        <p class="kicker mono reveal">04 — AI &amp; Data Lab</p>
+        <h2 class="h2 reveal">Agents, RAG and ML — <em>built to explore.</em></h2>
+        <div class="bento" id="bento"></div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="section play" id="play" data-shape="5" data-side="left">
+      <div class="container">
+        <p class="kicker mono reveal">05 — Play</p>
+        <h2 class="h2 reveal">I also make <em>games</em>.</h2>
+        <div class="games" id="games"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section skills" id="skills" data-shape="6" data-side="right">
+      <div class="container">
+        <p class="kicker mono reveal">06 — Toolkit</p>
+        <h2 class="h2 reveal">The stack I reach for.</h2>
+        <div class="skills__grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="section archive" id="archive" data-shape="7" data-side="left">
+      <div class="container">
+        <p class="kicker mono reveal">07 — Archive</p>
+        <h2 class="h2 reveal">Where it started.</h2>
+        <p class="body body--wide reveal">Earlier builds that taught me the fundamentals — from MERN apps and Firebase chat to Android games on the Play Store.</p>
+        <div class="filters reveal" id="filters"></div>
+        <div class="archive__list" id="archiveList"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section edu" data-shape="7" data-side="right">
+      <div class="container grid-2">
+        <div class="reveal">
+          <p class="kicker mono">08 — Education</p>
+          <h3 class="h3">B.Tech, Computer Science</h3>
+          <p class="body">APJ Abdul Kalam Technological University · Jyothi Engineering College<br /><span class="mono dim">2017 — 2021</span></p>
+        </div>
+        <div class="reveal">
+          <p class="kicker mono">Certifications</p>
+          <ul class="certs">
+            <li><span>Python for Data Science &amp; EDA</span><em>Great Learning</em></li>
+            <li><span>Big Data, Hadoop &amp; MapReduce</span><em>Great Learning</em></li>
+            <li><span>Build Web Apps with React &amp; Firebase</span><em>Udemy</em></li>
+            <li><span>The Complete SQL Bootcamp</span><em>Udemy</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" data-shape="8" data-side="center">
+      <div class="container contact__inner">
+        <p class="kicker mono reveal">09 — Contact</p>
+        <h2 class="contact__title reveal">Let's build something <span class="grad">remarkable.</span></h2>
+        <p class="body reveal">Open to conversations about AI agents, data platforms and full-stack product engineering.</p>
+        <div class="hero__cta reveal">
+          <a href="https://www.linkedin.com/in/binwin-viju" target="_blank" rel="noopener" class="btn btn--primary btn--big" data-magnetic>Connect on LinkedIn <span class="arrow">↗</span></a>
+          <a href="https://github.com/Binwin6724" target="_blank" rel="noopener" class="btn btn--ghost btn--big" data-magnetic>Follow on GitHub <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <footer class="footer container mono">
+        <span>© <span id="year"></span> Binwin Viju</span>
+        <span>Built with Three.js · Hosted on GitHub Pages</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="ui.js"></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>
