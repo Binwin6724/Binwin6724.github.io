@@ -85,6 +85,13 @@
       feats: ["Visual storage analyzer", "System paths hard-blocked", "Trash-by-default review", "Explains every finding", "No network, no telemetry", "Native Swift 6"],
       stack: ["Swift 6", "SwiftUI"], tests: 60,
     },
+    {
+      name: "MinRemote", repo: "MinRemote", accent: "#8cc63f", isNew: true,
+      icon: RAW + "MinRemote/main/docs/images/icon.png", shot: RAW + "MinRemote/main/docs/images/overview.png",
+      plat: "Windows 10/11 · iOS & Android", tagline: "Your phone is the remote for your computer.",
+      feats: ["Real multi-touch trackpad", "Type in any language & emoji", "Media & live app switcher", "Browser controls & bookmarks", "Power & clipboard sync", "QR pairing, PIN-protected"],
+      stack: ["TypeScript", "React Native", "Expo", "Python"],
+    },
   ];
 
   const bento = [
@@ -181,7 +188,8 @@
         <div class="product__foot" style="margin-top:22px">
           <a class="btn btn--ghost" href="${GH + p.repo}" target="_blank" rel="noopener" data-magnetic>Source <span class="arrow">↗</span></a>
           <a class="btn btn--ghost" href="${GH + p.repo}/releases/latest" target="_blank" rel="noopener" data-magnetic>Download <span class="arrow">↓</span></a>
-          <span class="tests">✓ ${p.tests} tests passing</span>
+          ${p.tests ? `<span class="tests">✓ ${p.tests} tests passing</span>` : ""}
+          ${p.isNew ? `<span class="tests" style="background:var(--grad)">✦ New</span>` : ""}
         </div>
       </div>
     </article>`).join("");
