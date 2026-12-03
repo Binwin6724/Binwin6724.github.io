@@ -92,7 +92,33 @@
       feats: ["Real multi-touch trackpad", "Type in any language & emoji", "Media & live app switcher", "Browser controls & bookmarks", "Power & clipboard sync", "QR pairing, PIN-protected"],
       stack: ["TypeScript", "React Native", "Expo", "Python"],
     },
+    {
+      name: "MinCreator", accent: "#ff4fa3", isNew: true, isPrivate: true, mock: "creator",
+      plat: "Web app · 9 social & ad platforms", tagline: "Publish everywhere, track performance and run ads — with an AI co-pilot.",
+      feats: ["One composer for every network", "Scheduling & content calendar", "Cross-platform analytics", "7-step ads campaign wizard", "Claude-powered AI studio", "Video transcripts & content kits"],
+      stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Claude API", "Docker"],
+    },
   ];
+
+  const mocks = {
+    creator: () => {
+      const plats = [["f", "#1877f2"], ["ig", "#e4405f"], ["yt", "#ff0000"], ["tt", "#25f4ee"], ["in", "#0a66c2"], ["x", "#e7e9ea"], ["p", "#e60023"], ["sc", "#fffc00"], ["ads", "#8a5cff"]];
+      const bars = [38, 52, 44, 70, 58, 86, 74, 95, 80, 100, 88, 96];
+      return `<div class="mock product__shot" role="img" aria-label="Illustration of the MinCreator dashboard">
+        <div class="mock__bar"><i></i><i></i><i></i><span>mincreator · compose</span></div>
+        <div class="mock__body">
+          <div class="mock__side">${["Dashboard", "Compose", "Posts", "Analytics", "Ads", "AI studio", "Media"].map((x, i) => `<span class="${i === 1 ? "on" : ""}">${x}</span>`).join("")}</div>
+          <div class="mock__main">
+            <div class="mock__plats">${plats.map(([t, c]) => `<b style="--c:${c}">${t}</b>`).join("")}</div>
+            <div class="mock__card"><em></em><em></em><em style="width:62%"></em>
+              <div class="mock__ai">✦ AI: 3 caption variants ready · #hashtags suggested</div></div>
+            <div class="mock__chart">${bars.map((h) => `<i style="height:${h}%"></i>`).join("")}</div>
+            <div class="mock__row"><span>Schedule · Fri 6:00 PM</span><span class="go">Publish to 6 →</span></div>
+          </div>
+        </div>
+      </div>`;
+    },
+  };
 
   const bento = [
     {
@@ -176,18 +202,19 @@
 
   $("#products").innerHTML = products.map((p) => `
     <article class="product glass spot reveal" style="--accent:${p.accent};--accent-soft:${p.accent}40">
-      <div class="product__media"><img class="product__shot" src="${p.shot}" alt="${esc(p.name)} screenshot" loading="lazy" /></div>
+      <div class="product__media">${p.mock ? mocks[p.mock]() : `<img class="product__shot" src="${p.shot}" alt="${esc(p.name)} screenshot" loading="lazy" />`}</div>
       <div class="product__body">
         <div class="product__head">
-          <img class="product__icon" src="${p.icon}" alt="" loading="lazy" />
+          ${p.icon ? `<img class="product__icon" src="${p.icon}" alt="" loading="lazy" />` : `<div class="product__icon product__icon--txt">${esc(p.name.slice(3, 4))}</div>`}
           <div><div class="product__name">${esc(p.name)}</div><div class="product__plat">${esc(p.plat)}</div></div>
         </div>
         <p class="product__tagline">${esc(p.tagline)}</p>
         <ul>${p.feats.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         ${chips(p.stack)}
         <div class="product__foot" style="margin-top:22px">
+          ${p.isPrivate ? `<span class="chip">🔒 Private beta — demo on request</span>` : `
           <a class="btn btn--ghost" href="${GH + p.repo}" target="_blank" rel="noopener" data-magnetic>Source <span class="arrow">↗</span></a>
-          <a class="btn btn--ghost" href="${GH + p.repo}/releases/latest" target="_blank" rel="noopener" data-magnetic>Download <span class="arrow">↓</span></a>
+          <a class="btn btn--ghost" href="${GH + p.repo}/releases/latest" target="_blank" rel="noopener" data-magnetic>Download <span class="arrow">↓</span></a>`}
           ${p.tests ? `<span class="tests">✓ ${p.tests} tests passing</span>` : ""}
           ${p.isNew ? `<span class="tests" style="background:var(--grad)">✦ New</span>` : ""}
         </div>
