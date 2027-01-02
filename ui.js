@@ -99,6 +99,14 @@
       feats: ["Post to every network at once", "Scheduling & content calendar", "All your analytics in one place", "AI coach that learns your best posts", "Brand kit for on-brand AI designs", "Ads wizard for 6 ad networks"],
       stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Claude API", "Docker"],
     },
+    {
+      name: "Holy Rosary", repo: "holy-rosary-3d", accent: "#d9b36c", isNew: true,
+      live: "https://binwin6724.github.io/holy-rosary-3d/", liveLabel: "Pray online", apk: GH + "holy-rosary-3d/releases/latest/download/holy-rosary.apk",
+      icon: "assets/holy-rosary/icon.png", shot: "assets/holy-rosary/overview.jpg",
+      plat: "Web · Android 7+ · works offline", tagline: "A rosary to hold and pray, bead by bead, in 3D.",
+      feats: ["All 59 beads, lifelike in 3D", "Nine languages, side by side", "All twenty mysteries with art", "Guided, silent or your own pace", "Six rosaries, six places to pray", "Private diary & intentions"],
+      stack: ["Three.js", "React", "TypeScript", "Capacitor", "PWA"], tests: 47,
+    },
   ];
 
 
@@ -194,7 +202,9 @@
         <ul>${p.feats.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         ${chips(p.stack)}
         <div class="product__foot" style="margin-top:22px">
-          ${p.live ? `<a class="btn btn--primary" href="${p.live}" target="_blank" rel="noopener" data-magnetic>Visit ${esc(p.live.replace("https://", ""))} <span class="arrow">↗</span></a>` : `
+          ${p.live ? `<a class="btn btn--primary" href="${p.live}" target="_blank" rel="noopener" data-magnetic>${esc(p.liveLabel || "Visit " + p.live.replace("https://", ""))} <span class="arrow">↗</span></a>${p.repo ? `
+          <a class="btn btn--ghost" href="${GH + p.repo}" target="_blank" rel="noopener" data-magnetic>Source <span class="arrow">↗</span></a>` : ""}${p.apk ? `
+          <a class="btn btn--ghost" href="${p.apk}" data-magnetic>Android app <span class="arrow">↓</span></a>` : ""}` : `
           <a class="btn btn--ghost" href="${GH + p.repo}" target="_blank" rel="noopener" data-magnetic>Source <span class="arrow">↗</span></a>
           <a class="btn btn--ghost" href="${GH + p.repo}/releases/latest" target="_blank" rel="noopener" data-magnetic>Download <span class="arrow">↓</span></a>`}
           ${p.tests ? `<span class="tests">✓ ${p.tests} tests passing</span>` : ""}
